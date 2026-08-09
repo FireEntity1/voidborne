@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://bev16qhgjiq5e"]
+[gd_scene load_steps=28 format=3 uid="uid://bev16qhgjiq5e"]
 
 [ext_resource type="Script" uid="uid://cl7ddq8g5gfhs" path="res://scripts/world/squisher.gd" id="1_jcqs7"]
 [ext_resource type="Texture2D" uid="uid://exv3p8vy7bs5" path="res://sprites/squisher.png" id="1_lsmjb"]
@@ -162,6 +162,9 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0u2l"]
+size = Vector2(11.5, 88.25)
+
 [node name="squisher" type="Area2D"]
 scale = Vector2(8, 8)
 collision_mask = 2
@@ -176,6 +179,13 @@ position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_2y4ds")
 frame = 20
 frame_progress = 0.964366
+
+[node name="shaft" type="StaticBody2D" parent="collision"]
+collision_mask = 2
+
+[node name="collision" type="CollisionShape2D" parent="collision/shaft"]
+position = Vector2(0, -52.375)
+shape = SubResource("RectangleShape2D_q0u2l")
 
 [node name="timer" type="Timer" parent="."]
 wait_time = 3.0
