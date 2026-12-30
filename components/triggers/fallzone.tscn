@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bie68ojeiugqh" path="res://scripts/world/fallzone.gd" id="1_tcda1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oyw0"]
-size = Vector2(1720, 20)
+size = Vector2(2892, 32)
 
 [sub_resource type="Gradient" id="Gradient_2myrk"]
 offsets = PackedFloat32Array(0, 0.432432, 1)

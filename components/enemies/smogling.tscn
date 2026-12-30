@@ -1,0 +1,160 @@
+[gd_scene load_steps=20 format=3 uid="uid://d3jpc7nunf4xp"]
+
+[ext_resource type="Script" uid="uid://yya8xmoadvrd" path="res://scripts/enemy/basic_ground.gd" id="1_kujej"]
+[ext_resource type="Texture2D" uid="uid://kf4am04dcxop" path="res://sprites/smogling_idle.png" id="3_pmqim"]
+[ext_resource type="Texture2D" uid="uid://qt8n68xia0bp" path="res://sprites/smogling_move.png" id="3_vmbuw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmbuw"]
+atlas = ExtResource("3_pmqim")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmqim"]
+atlas = ExtResource("3_pmqim")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4adhr"]
+atlas = ExtResource("3_pmqim")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5qqn"]
+atlas = ExtResource("3_pmqim")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbq82"]
+atlas = ExtResource("3_vmbuw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_maumn"]
+atlas = ExtResource("3_vmbuw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jokmw"]
+atlas = ExtResource("3_vmbuw")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dbq82"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmbuw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmqim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4adhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5qqn")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbq82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_maumn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jokmw")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8mef"]
+size = Vector2(15.5, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbaus"]
+size = Vector2(228.75, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aaqo0"]
+size = Vector2(103.703, 93.9242)
+
+[sub_resource type="Gradient" id="Gradient_h8mef"]
+offsets = PackedFloat32Array(0.594156)
+colors = PackedColorArray(0.14, 0.0877333, 0.0504, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_808jr"]
+gradient = SubResource("Gradient_h8mef")
+width = 16
+height = 16
+
+[sub_resource type="Curve" id="Curve_h8mef"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_808jr"]
+curve = SubResource("Curve_h8mef")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wdc6r"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, 300, 0)
+scale_curve = SubResource("CurveTexture_808jr")
+collision_use_scale = true
+
+[node name="smogling" type="CharacterBody2D" groups=["enemy"]]
+scale = Vector2(8, 8)
+collision_layer = 4
+script = ExtResource("1_kujej")
+attack_strength = 2
+speed_mult = 0.5
+move_anim = true
+dir_speed = 3
+scale_move_with_speed = true
+max_move_fps = 10.0
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+modulate = Color(1.2, 1.2, 1.2, 1)
+self_modulate = Color(1.4, 1.4, 1.4, 1)
+position = Vector2(0.25, 0)
+sprite_frames = SubResource("SpriteFrames_dbq82")
+animation = &"move"
+autoplay = "idle"
+frame_progress = 0.506403
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(0.125, 3.5)
+shape = SubResource("RectangleShape2D_h8mef")
+
+[node name="detection" type="Area2D" parent="."]
+visible = false
+collision_layer = 4
+collision_mask = 2
+
+[node name="collision" type="CollisionShape2D" parent="detection"]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_jbaus")
+
+[node name="collision2" type="CollisionShape2D" parent="detection"]
+position = Vector2(0.369996, -34.8873)
+rotation = -1.55862
+shape = SubResource("RectangleShape2D_aaqo0")
+
+[node name="groundcast_r" type="RayCast2D" parent="."]
+target_position = Vector2(-9.75, 10.625)
+
+[node name="groundcast_l" type="RayCast2D" parent="."]
+scale = Vector2(-1, 1)
+target_position = Vector2(-9.75, 10.625)
+
+[node name="death_particles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 32
+texture = SubResource("GradientTexture2D_808jr")
+lifetime = 2.0
+one_shot = true
+speed_scale = 2.96
+explosiveness = 1.0
+randomness = 0.5
+visibility_rect = Rect2(-2000, -1000, 4000, 2000)
+process_material = SubResource("ParticleProcessMaterial_wdc6r")
+
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]

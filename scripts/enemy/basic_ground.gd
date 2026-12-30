@@ -18,6 +18,9 @@ var player: CharacterBody2D
 
 @export var dir_speed = 1
 
+@export var scale_move_with_speed: bool = false
+@export var max_move_fps: float = 1.0
+
 var knockback = 0
 
 var alive = true
@@ -80,6 +83,10 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+	if scale_move_with_speed:
+		var fps: float = abs(((velocity.x)/(speed*speed_mult))*max_move_fps)
+		$sprite.sprite_frames.set_animation_speed("move",fps)
+	
 	if shader_mat:
 		var shader_velocity = Vector2(velocity.x, 0.0)
 
