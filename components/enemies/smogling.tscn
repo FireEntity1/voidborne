@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://d3jpc7nunf4xp"]
+[gd_scene load_steps=23 format=3 uid="uid://d3jpc7nunf4xp"]
 
 [ext_resource type="Script" uid="uid://yya8xmoadvrd" path="res://scripts/enemy/basic_ground.gd" id="1_kujej"]
 [ext_resource type="Texture2D" uid="uid://kf4am04dcxop" path="res://sprites/smogling_idle.png" id="3_pmqim"]
@@ -32,6 +32,18 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("3_vmbuw")
 region = Rect2(32, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddekd"]
+atlas = ExtResource("3_vmbuw")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvmxa"]
+atlas = ExtResource("3_vmbuw")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qesdk"]
+atlas = ExtResource("3_vmbuw")
+region = Rect2(80, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_dbq82"]
 animations = [{
 "frames": [{
@@ -60,6 +72,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jokmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddekd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvmxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qesdk")
 }],
 "loop": true,
 "name": &"move",
@@ -118,7 +139,7 @@ position = Vector2(0.25, 0)
 sprite_frames = SubResource("SpriteFrames_dbq82")
 animation = &"move"
 autoplay = "idle"
-frame_progress = 0.506403
+frame_progress = 0.151465
 
 [node name="collision" type="CollisionShape2D" parent="."]
 position = Vector2(0.125, 3.5)
