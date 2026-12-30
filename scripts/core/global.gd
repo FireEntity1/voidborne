@@ -95,6 +95,7 @@ var state = {
 	
 	# world states and wtv
 	"outlands_light": false,
+	"smog_ridge_unlocked": false,
 	"foundry_unlocked": false,
 	
 }

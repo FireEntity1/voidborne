@@ -432,15 +432,6 @@ position = Vector2(24958, 2975)
 timeline = ExtResource("20_yy2ae")
 text = "SPEAK"
 
-[node name="temp" type="Label" parent="."]
-offset_left = 31328.0
-offset_top = 1993.0
-offset_right = 31542.0
-offset_bottom = 2040.0
-scale = Vector2(10.2638, 10.2638)
-text = "ENTRANCE TO CAVERNS
-CAVERNS LEAD TO ABYSS"
-
 [node name="spawn_pos" type="Node2D" parent="."]
 
 [node name="default" type="Marker2D" parent="spawn_pos"]
