@@ -203,7 +203,7 @@ texture = ExtResource("1_qturw")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_4f36y")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g15l6"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rbb78"]
 texture = ExtResource("1_qturw")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -240,7 +240,7 @@ texture = ExtResource("1_qturw")
 
 [sub_resource type="TileSet" id="TileSet_s664x"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_g15l6")
+sources/0 = SubResource("TileSetAtlasSource_rbb78")
 
 [sub_resource type="Gradient" id="Gradient_ggd2s"]
 offsets = PackedFloat32Array(0, 0.432432, 1)

@@ -1,0 +1,138 @@
+[gd_scene load_steps=13 format=4 uid="uid://tsrab84eybsd"]
+
+[ext_resource type="Shader" uid="uid://bbsxfqbwg6r80" path="res://resources/shaders/sky.gdshader" id="1_puqyi"]
+[ext_resource type="Script" uid="uid://dumy446tk2cou" path="res://scripts/world/smog_ridge.gd" id="1_ruh1w"]
+[ext_resource type="Texture2D" uid="uid://b63p34a05eees" path="res://sprites/smog_ridge_tiles.png" id="2_2sp2a"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2sp2a"]
+seed = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tlunu"]
+seamless = true
+noise = SubResource("FastNoiseLite_2sp2a")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ruh1w"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7x5v4"]
+width = 256
+height = 256
+seamless = true
+seamless_blend_skirt = 0.305
+noise = SubResource("FastNoiseLite_ruh1w")
+
+[sub_resource type="Gradient" id="Gradient_0gk6q"]
+offsets = PackedFloat32Array(0.308673, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.32, 0.32, 0.32, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ten1k"]
+gradient = SubResource("Gradient_0gk6q")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_80h1r"]
+shader = ExtResource("1_puqyi")
+shader_parameter/pixelation = Vector2(480, 256)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_tlunu")
+shader_parameter/scroll_speed1 = Vector2(0.03, 0.02)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_7x5v4")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0, 0)
+shader_parameter/position_impact = 0.58
+shader_parameter/color_gardient = SubResource("GradientTexture1D_ten1k")
+shader_parameter/ALPHA = 1.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ruh1w"]
+texture = ExtResource("2_2sp2a")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+2:1/0 = 0
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+4:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+2:2/0 = 0
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
+
+[sub_resource type="TileSet" id="TileSet_0gk6q"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_ruh1w")
+
+[node name="smog_ridge" type="Node2D"]
+script = ExtResource("1_ruh1w")
+
+[node name="backgrounds" type="Node2D" parent="."]
+
+[node name="sky" type="Parallax2D" parent="backgrounds"]
+scroll_scale = Vector2(0.7, 0.1)
+scroll_offset = Vector2(-103, 384)
+
+[node name="sky" type="ColorRect" parent="backgrounds/sky"]
+material = SubResource("ShaderMaterial_80h1r")
+offset_left = -941.0
+offset_top = -6543.0
+offset_right = 30468.0
+offset_bottom = 629.0
+
+[node name="sky2" type="Parallax2D" parent="backgrounds"]
+scale = Vector2(4, 4)
+scroll_scale = Vector2(0.7, 0.1)
+scroll_offset = Vector2(-103, 384)
+
+[node name="sky3" type="ColorRect" parent="backgrounds/sky2"]
+material = SubResource("ShaderMaterial_80h1r")
+offset_left = -238.25
+offset_top = -1597.25
+offset_right = 7609.75
+offset_bottom = 153.75
+
+[node name="world" type="TileMapLayer" parent="."]
+position = Vector2(0, 2)
+scale = Vector2(8, 8)
+tile_map_data = PackedByteArray("AAAAAAIAAQAAAAAAAAABAAIAAQABAAAAAAACAAIAAQAAAAAAAAADAAIAAQABAAAAAAAEAAIAAQABAAAAAAAFAAIAAQABAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQABAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQABAAAAAAALAAIAAQAAAAAAAAAMAAIAAQABAAAAAAANAAIAAQAAAAAAAAAOAAIAAQAAAAAAAAAPAAIAAQABAAAAAAAQAAIAAQABAAAAAAARAAIAAQAAAAAAAAASAAIAAQAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAQAAAAAAAAAAAAMAAQAAAAEAAAAAAAQAAQABAAEAAAAAAAUAAQABAAEAAAAAAAYAAQAAAAEAAAAAAAcAAQABAAEAAAABAAMAAQABAAEAAAABAAQAAQAAAAEAAAABAAUAAQAAAAEAAAABAAYAAQABAAEAAAABAAcAAQABAAEAAAACAAMAAQABAAEAAAACAAQAAQAAAAEAAFACAAUAAQAAAAEAAFACAAYAAQAAAAEAAFACAAcAAQAAAAEAAAADAAMAAQABAAEAAAADAAQAAQABAAEAAFADAAUAAQABAAEAAFADAAYAAQAAAAEAAFADAAcAAQABAAEAAAAEAAMAAQAAAAEAAAAEAAQAAQABAAEAAFAEAAUAAQABAAEAAFAEAAYAAQABAAEAAFAEAAcAAQABAAEAAAAFAAMAAQAAAAEAAAAFAAQAAQAAAAEAAFAFAAUAAQABAAEAAFAFAAYAAQAAAAEAAFAFAAcAAQAAAAEAAAAGAAMAAQABAAEAAAAGAAQAAQABAAEAAFAGAAUAAQAAAAEAAFAGAAYAAQAAAAEAAFAGAAcAAQAAAAEAAAAHAAMAAQABAAEAAGAHAAQAAQABAAEAAGAHAAUAAQABAAEAAFAHAAYAAQAAAAEAAFAHAAcAAQABAAEAAAAIAAMAAQABAAEAAGAIAAQAAQABAAEAAGAIAAUAAQABAAEAAGAIAAYAAQAAAAEAAGAIAAcAAQAAAAEAAAAJAAMAAQABAAEAAGAJAAQAAQAAAAEAAGAJAAUAAQAAAAEAAGAJAAYAAQAAAAEAAGAJAAcAAQAAAAEAAAAKAAMAAQABAAEAAGAKAAQAAQABAAEAAGAKAAUAAQABAAEAAGAKAAYAAQAAAAEAAGAKAAcAAQAAAAEAAAALAAMAAQAAAAEAAGALAAQAAQABAAEAAGALAAUAAQABAAEAAGALAAYAAQABAAEAAGALAAcAAQABAAEAAAAMAAMAAQABAAEAAGAMAAQAAQABAAEAAGAMAAUAAQABAAEAAGAMAAYAAQAAAAEAAGAMAAcAAQAAAAEAAAANAAMAAQABAAEAAGANAAQAAQABAAEAAGANAAUAAQAAAAEAAGANAAYAAQAAAAEAAGANAAcAAQABAAEAAAAOAAMAAQABAAEAAGAOAAQAAQAAAAEAAGAOAAUAAQABAAEAAGAOAAYAAQABAAEAAGAOAAcAAQAAAAEAAAAPAAMAAQABAAEAAGAPAAQAAQABAAEAAGAPAAUAAQAAAAEAAGAPAAYAAQAAAAEAAGAPAAcAAQAAAAEAAAAQAAMAAQABAAEAAAAQAAQAAQABAAEAAGAQAAUAAQABAAEAAGAQAAYAAQAAAAEAAGAQAAcAAQAAAAEAAAARAAMAAQAAAAEAAAARAAQAAQABAAEAAGARAAUAAQAAAAEAAGARAAYAAQABAAEAAGARAAcAAQAAAAEAAAASAAMAAQABAAEAAAASAAQAAQAAAAEAAAASAAUAAQABAAEAAAASAAYAAQAAAAEAAAASAAcAAQABAAEAAAATAAMAAQAAAAEAAAATAAQAAQAAAAEAAAATAAUAAQAAAAEAAAATAAYAAQAAAAEAAAATAAcAAQAAAAEAAAAUAAMAAQABAAEAAAAUAAQAAQABAAEAAAAUAAUAAQABAAEAAAAUAAYAAQABAAEAAAAUAAcAAQAAAAEAAAA=")
+tile_set = SubResource("TileSet_0gk6q")
+
+[node name="player_hold" type="Node2D" parent="."]
+
+[node name="spawn_pos" type="Node2D" parent="."]
+
+[node name="default" type="Marker2D" parent="spawn_pos"]
+position = Vector2(321, -106)
+
+[node name="voidwell_hold" type="Node2D" parent="."]
+
+[node name="light_shards" type="Node2D" parent="."]
+
+[node name="sky2" type="Parallax2D" parent="."]
+scale = Vector2(4, 4)
+scroll_scale = Vector2(0.7, 0.1)
+scroll_offset = Vector2(-103, 384)
+
+[node name="sky3" type="ColorRect" parent="sky2"]
+material = SubResource("ShaderMaterial_80h1r")
+offset_left = -238.25
+offset_top = -1597.25
+offset_right = 7609.75
+offset_bottom = 153.75

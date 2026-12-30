@@ -27,7 +27,8 @@ func _ready() -> void:
 	Global.root = self
 	Global.connect("vingette",_vingette)
 	Global.connect("focus_vingette",_focus_vingette)
-	change_area(Global.state.area,"default",{},Global.state.get("respawn_elevators",[]))
+	#change_area(Global.state.area,"default",{},Global.state.get("respawn_elevators",[]))
+	change_area("smog_ridge","default",{},Global.state.get("respawn_elevators",[]))
 	Global.health = Global.player.health
 	#Global.state.voidwell_id = "outlands_boss"
 	change_location(Global.state.voidwell_id)

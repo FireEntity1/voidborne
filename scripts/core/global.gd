@@ -60,6 +60,11 @@ var levels = {
 		"scene": preload("res://areas/foundry/foundry.tscn"),
 		"vingette": false,
 		"radial_chromabb": false
+	},
+	"smog_ridge": {
+		"scene": preload("res://areas/smog_ridge/smog_ridge.tscn"),
+		"vingette": true,
+		"radial_chromabb": true
 	}
 }
 
