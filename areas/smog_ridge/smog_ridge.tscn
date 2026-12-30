@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://tsrab84eybsd"]
+[gd_scene load_steps=20 format=4 uid="uid://tsrab84eybsd"]
 
 [ext_resource type="Shader" uid="uid://bbsxfqbwg6r80" path="res://resources/shaders/sky.gdshader" id="1_puqyi"]
 [ext_resource type="Script" uid="uid://dumy446tk2cou" path="res://scripts/world/smog_ridge.gd" id="1_ruh1w"]
@@ -21,8 +21,8 @@ seamless_blend_skirt = 0.305
 noise = SubResource("FastNoiseLite_ruh1w")
 
 [sub_resource type="Gradient" id="Gradient_0gk6q"]
-offsets = PackedFloat32Array(0.308673, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0.32, 0.32, 0.32, 1)
+offsets = PackedFloat32Array(0, 0.135204, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.0446173, 0.0446173, 0.0446173, 1, 0.33, 0.33, 0.33, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ten1k"]
 gradient = SubResource("Gradient_0gk6q")
@@ -80,6 +80,42 @@ texture = ExtResource("2_2sp2a")
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_ruh1w")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0gk6q"]
+seed = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_80h1r"]
+seamless = true
+noise = SubResource("FastNoiseLite_0gk6q")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jl1ig"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ws4t4"]
+width = 256
+height = 256
+seamless = true
+seamless_blend_skirt = 0.305
+noise = SubResource("FastNoiseLite_jl1ig")
+
+[sub_resource type="Gradient" id="Gradient_lupr7"]
+offsets = PackedFloat32Array(0.0867347, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.24, 0.24, 0.24, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ehh2w"]
+gradient = SubResource("Gradient_lupr7")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2mwbh"]
+shader = ExtResource("1_puqyi")
+shader_parameter/pixelation = Vector2(480, 256)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_80h1r")
+shader_parameter/scroll_speed1 = Vector2(0.03, 0.02)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_ws4t4")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0, 0)
+shader_parameter/position_impact = 0.58
+shader_parameter/color_gardient = SubResource("GradientTexture1D_ehh2w")
+shader_parameter/ALPHA = 1.0
+
 [node name="smog_ridge" type="Node2D"]
 script = ExtResource("1_ruh1w")
 
@@ -131,8 +167,8 @@ scroll_scale = Vector2(0.7, 0.1)
 scroll_offset = Vector2(-103, 384)
 
 [node name="sky3" type="ColorRect" parent="sky2"]
-material = SubResource("ShaderMaterial_80h1r")
-offset_left = -238.25
-offset_top = -1597.25
-offset_right = 7609.75
-offset_bottom = 153.75
+material = SubResource("ShaderMaterial_2mwbh")
+offset_left = -238.0
+offset_top = -1597.0
+offset_right = 7629.0
+offset_bottom = 154.0
