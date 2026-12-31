@@ -90,11 +90,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8mef"]
 size = Vector2(15.5, 9)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbaus"]
-size = Vector2(228.75, 48.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vmbuw"]
+size = Vector2(186.75, 36.375)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aaqo0"]
-size = Vector2(103.703, 93.9242)
+size = Vector2(103.703, 99.2956)
 
 [sub_resource type="Gradient" id="Gradient_h8mef"]
 offsets = PackedFloat32Array(0.594156)
@@ -133,30 +133,30 @@ scale_move_with_speed = true
 max_move_fps = 10.0
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]
-modulate = Color(1.2, 1.2, 1.2, 1)
+modulate = Color(0.69, 0.67275, 0.621, 1)
 self_modulate = Color(1.4, 1.4, 1.4, 1)
 position = Vector2(0.25, 0)
 sprite_frames = SubResource("SpriteFrames_dbq82")
 animation = &"move"
 autoplay = "idle"
-frame_progress = 0.151465
+frame_progress = 0.534959
 
 [node name="collision" type="CollisionShape2D" parent="."]
 position = Vector2(0.125, 3.5)
 shape = SubResource("RectangleShape2D_h8mef")
 
 [node name="detection" type="Area2D" parent="."]
-visible = false
 collision_layer = 4
 collision_mask = 2
 
 [node name="collision" type="CollisionShape2D" parent="detection"]
-position = Vector2(0, -4.5)
-shape = SubResource("RectangleShape2D_jbaus")
+position = Vector2(0, 1.5625)
+shape = SubResource("RectangleShape2D_vmbuw")
 
 [node name="collision2" type="CollisionShape2D" parent="detection"]
 position = Vector2(0.369996, -34.8873)
 rotation = -1.55862
+scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_aaqo0")
 
 [node name="groundcast_r" type="RayCast2D" parent="."]
